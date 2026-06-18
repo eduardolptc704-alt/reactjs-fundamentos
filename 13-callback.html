@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rocketseat - React.js - Fundamentos</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.3/babel.min.js" crossorigin></script>
+
+  <script type="text/babel">
+
+    function App() {
+      const [is12Hours, setIs12Hours] = React.useState(false);
+      const [time, setTime] = React.useState('');
+
+      const updateTime = React.useCallback(() => {
+        const now = new Date();
+
+        const formatedTime = now.toLocaleTimeString('pt-br', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: is12Hours
+        });
+
+        setTime(formatedTime);
+      }, [is12Hours]);
+
+      React.useEffect(() => {
+        updateTime();
+
+        const timer = setInterval(() => {
+          updateTime();
+        }, 1000);
+
+        return () => clearInterval(timer)
+      }, [updateTime]);
+
+      return (
+        <main style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+          <div style={{ fontSize: '24px', marginBottom: '10px' }}>🕒 {time}</div>
+
+          <button onClick={() => setIs12Hours(!is12Hours)}>
+            Alterar para formato {is12Hours ? '24h' : '12h'}
+          </button>
+        </main>
+      )
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+  </script>
+</body>
+
+</html>
